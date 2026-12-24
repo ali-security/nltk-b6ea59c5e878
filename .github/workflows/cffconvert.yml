@@ -1,9 +1,6 @@
 name: cffconvert
 
 on:
-  push:
-    paths:
-      - CITATION.cff
   workflow_dispatch:
 
 permissions:
@@ -13,6 +10,7 @@ jobs:
   validate:
     name: "validate"
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out a copy of the repository
         uses: actions/checkout@v7
